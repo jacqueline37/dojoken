@@ -167,7 +167,6 @@
   let quizScore = { correct: 0, total: 0 };
   let quizCatBreakdown = {};
   let quizWrongIds = [];
-  let quizIsReviewMode = false;
 
   function startQuiz(catId, count, idsOverride) {
     let pool;
@@ -294,9 +293,6 @@
     if (quizWrongIds.length > 0) {
       retryBtn.classList.remove("is-hidden");
       retryBtn.onclick = () => {
-        quizIsReviewMode = true;
-        quizResultEl.classList.add("is-hidden");
-        quizRunnerEl.classList.remove("is-hidden");
         startQuiz(null, null, quizWrongIds);
       };
     } else {
@@ -336,9 +332,6 @@
       startBtn.classList.remove("is-hidden");
       startBtn.onclick = () => {
         activateTab("quiz");
-        quizSetupEl.classList.add("is-hidden");
-        quizResultEl.classList.add("is-hidden");
-        quizRunnerEl.classList.remove("is-hidden");
         startQuiz(null, null, wrongIds);
       };
     }
