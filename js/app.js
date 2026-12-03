@@ -71,6 +71,38 @@
   });
 
   /* ---------- 学習ノート ---------- */
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function highlightKeywords(text, terms) {
+    const escaped = escapeHtml(text);
+    if (!terms || terms.length === 0) return escaped;
+    const sorted = terms.slice().sort((a, b) => b.length - a.length);
+    const pattern = new RegExp("(" + sorted.map((t) => escapeRegExp(escapeHtml(t))).join("|") + ")", "g");
+    return escaped.replace(pattern, '<strong class="key-term">$1</strong>');
+  }
+
+  // 本文中の **語句** を手動強調として太字＋背景色に変換し、それ以外の部分には
+  // KEY_TERMS の辞書による自動強調をかける。
+  function renderPointHtml(text, terms) {
+    const manualRe = /\*\*(.+?)\*\*/g;
+    let html = "";
+    let lastIndex = 0;
+    let m;
+    while ((m = manualRe.exec(text)) !== null) {
+      html += highlightKeywords(text.slice(lastIndex, m.index), terms);
+      html += '<strong class="key-term">' + escapeHtml(m[1]) + "</strong>";
+      lastIndex = manualRe.lastIndex;
+    }
+    html += highlightKeywords(text.slice(lastIndex), terms);
+    return html;
+  }
+
   function renderStudyNotes() {
     const container = document.getElementById("study-notes");
     container.innerHTML = "";
@@ -100,7 +132,7 @@
       const ul = document.createElement("ul");
       note.points.forEach((p) => {
         const li = document.createElement("li");
-        li.textContent = p;
+        li.innerHTML = renderPointHtml(p, KEY_TERMS[cat.id]);
         ul.appendChild(li);
       });
       body.appendChild(ul);

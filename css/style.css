@@ -162,6 +162,13 @@ main {
 .note-diagram svg { display: block; width: 100%; height: auto; }
 .accordion-item__body ul { margin: 0; padding-left: 1.1rem; }
 .accordion-item__body li { margin-bottom: 0.6rem; font-size: 0.92rem; color: var(--ink); }
+.key-term {
+  font-weight: 700;
+  color: var(--horizon-a);
+  background: rgba(156, 107, 63, 0.2);
+  padding: 0.04em 0.3em;
+  border-radius: 3px;
+}
 
 /* ---------- フォーム ---------- */
 .field { margin-bottom: 0.9rem; }
