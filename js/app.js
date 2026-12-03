@@ -91,6 +91,12 @@
 
       const body = document.createElement("div");
       body.className = "accordion-item__body";
+      if (note.diagram) {
+        const diagramEl = document.createElement("div");
+        diagramEl.className = "note-diagram";
+        diagramEl.innerHTML = note.diagram;
+        body.appendChild(diagramEl);
+      }
       const ul = document.createElement("ul");
       note.points.forEach((p) => {
         const li = document.createElement("li");

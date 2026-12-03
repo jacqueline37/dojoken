@@ -17,6 +17,36 @@ const CATEGORIES = [
 const STUDY_NOTES = {
   keisei: {
     title: "土壌の成り立ちと種類",
+    diagram: `<svg width="100%" viewBox="0 0 640 450" role="img">
+      <title>土壌断面の模式図</title>
+      <desc>地表から深さ方向にO層・A層・B層・C層の4つの層が重なる様子を示す断面図</desc>
+      <line x1="190" y1="50" x2="190" y2="413" stroke="var(--ink-soft)" stroke-width="0.75"/>
+      <text x="175" y="54" text-anchor="end" font-size="11" fill="var(--ink-soft)">浅い</text>
+      <text x="175" y="413" text-anchor="end" font-size="11" fill="var(--ink-soft)">深い</text>
+      <path d="M235 50 L240 38 L245 50 Z" fill="var(--gley)"/>
+      <path d="M260 50 L265 36 L270 50 Z" fill="var(--gley)"/>
+      <path d="M285 50 L290 40 L295 50 Z" fill="var(--gley)"/>
+      <rect x="230" y="50"  width="140" height="28"  fill="var(--horizon-o)"/>
+      <rect x="230" y="78"  width="140" height="80"  fill="var(--horizon-a)"/>
+      <rect x="230" y="158" width="140" height="115" fill="var(--horizon-b)"/>
+      <rect x="230" y="273" width="140" height="140" fill="var(--horizon-c)"/>
+      <rect x="230" y="50" width="140" height="363" fill="none" stroke="var(--ink-soft)" stroke-width="0.75"/>
+      <line x1="230" y1="78"  x2="370" y2="78"  stroke="var(--paper)" stroke-width="1"/>
+      <line x1="230" y1="158" x2="370" y2="158" stroke="var(--paper)" stroke-width="1"/>
+      <line x1="230" y1="273" x2="370" y2="273" stroke="var(--paper)" stroke-width="1"/>
+      <line x1="370" y1="64"  x2="410" y2="64"  stroke="var(--ink-soft)" stroke-width="0.75" stroke-dasharray="2 2"/>
+      <text x="416" y="60" font-size="13" font-weight="700" fill="var(--ink)">O層</text>
+      <text x="416" y="75" font-size="11.5" fill="var(--ink-soft)">落葉・腐植層</text>
+      <line x1="370" y1="118" x2="410" y2="118" stroke="var(--ink-soft)" stroke-width="0.75" stroke-dasharray="2 2"/>
+      <text x="416" y="114" font-size="13" font-weight="700" fill="var(--ink)">A層</text>
+      <text x="416" y="129" font-size="11.5" fill="var(--ink-soft)">表土・有機物が集積</text>
+      <line x1="370" y1="215" x2="410" y2="215" stroke="var(--ink-soft)" stroke-width="0.75" stroke-dasharray="2 2"/>
+      <text x="416" y="211" font-size="13" font-weight="700" fill="var(--ink)">B層</text>
+      <text x="416" y="226" font-size="11.5" fill="var(--ink-soft)">心土・養分が集積</text>
+      <line x1="370" y1="343" x2="410" y2="343" stroke="var(--ink-soft)" stroke-width="0.75" stroke-dasharray="2 2"/>
+      <text x="416" y="339" font-size="13" font-weight="700" fill="var(--ink)">C層</text>
+      <text x="416" y="354" font-size="11.5" fill="var(--ink-soft)">母材・未風化の岩石</text>
+    </svg>`,
     points: [
       "土壌は岩石(母材)が風化作用を受け、生物の働きが加わって形成される。風化には物理的風化(凍結・乾湿・温度変化による破砕)と化学的風化(水や酸による鉱物の溶解・変質)がある。",
       "黒ボク土: 火山灰を母材とし腐植を多く含む黒色の土壌。活性アルミナがリン酸と強く結合し固定するため、リン酸の肥効が出にくい。",
@@ -30,6 +60,19 @@ const STUDY_NOTES = {
   },
   butsuri: {
     title: "土壌の物理性",
+    diagram: `<svg width="100%" viewBox="0 0 640 190" role="img">
+      <title>理想的な畑土壌の三相分布</title>
+      <desc>固相・液相・気相がそれぞれ50%・25%・25%を占める構成を示した帯グラフ</desc>
+      <rect x="40" y="60" width="280" height="90" rx="3" fill="var(--horizon-a)"/>
+      <text x="180" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper)">固相</text>
+      <text x="180" y="116" text-anchor="middle" font-size="12" fill="var(--paper)" opacity="0.85">50%・土の粒子</text>
+      <rect x="320" y="60" width="140" height="90" rx="3" fill="var(--gley)"/>
+      <text x="390" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper)">液相</text>
+      <text x="390" y="116" text-anchor="middle" font-size="12" fill="var(--paper)" opacity="0.85">25%・水分</text>
+      <rect x="460" y="60" width="140" height="90" rx="3" fill="var(--horizon-c)"/>
+      <text x="530" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">気相</text>
+      <text x="530" y="116" text-anchor="middle" font-size="12" fill="var(--ink-soft)">25%・空気</text>
+    </svg>`,
     points: [
       "土壌の三相分布: 固相(土粒子)・液相(水分)・気相(空気)からなる。一般的な畑土壌の理想は固相約50%・液相約25%・気相約25%。",
       "気相(土壌空気)は根の呼吸や微生物の好気呼吸に不可欠。排水不良や過湿では気相が減り根腐れが起こりやすい。",
@@ -42,6 +85,22 @@ const STUDY_NOTES = {
   },
   kagaku: {
     title: "土壌の化学性",
+    diagram: `<svg width="100%" viewBox="0 0 640 150" role="img">
+      <title>土壌酸度(pH)と作物の適応範囲</title>
+      <desc>酸性からアルカリ性まで変化する中で、多くの作物に適したpH6.0〜6.5の範囲を示した模式図</desc>
+      <rect x="40" y="60" width="140" height="50" fill="var(--rust)"/>
+      <text x="110" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="var(--paper)">酸性</text>
+      <text x="110" y="97" text-anchor="middle" font-size="11.5" fill="var(--paper)" opacity="0.9">pH5.5未満</text>
+      <rect x="180" y="60" width="140" height="50" fill="var(--gley)"/>
+      <text x="250" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="var(--paper)">適正範囲</text>
+      <text x="250" y="97" text-anchor="middle" font-size="11.5" fill="var(--paper)" opacity="0.9">pH6.0〜6.5</text>
+      <rect x="320" y="60" width="140" height="50" fill="var(--horizon-c)"/>
+      <text x="390" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">中性</text>
+      <text x="390" y="97" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">pH6.5〜7.5</text>
+      <rect x="460" y="60" width="140" height="50" fill="var(--horizon-b)"/>
+      <text x="530" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="var(--paper)">アルカリ性</text>
+      <text x="530" y="97" text-anchor="middle" font-size="11.5" fill="var(--paper)" opacity="0.9">pH7.5超</text>
+    </svg>`,
     points: [
       "土壌pH: 多くの野菜・作物の生育適正範囲はpH6.0〜6.5付近(弱酸性)。日本の畑土壌は降雨により塩基が溶脱し酸性化しやすい。",
       "CEC(陽イオン交換容量): 土壌が養分(陽イオン)を保持できる能力の指標。粘土や腐植(有機物)が多いほどCECは高く、保肥力に優れる。",
