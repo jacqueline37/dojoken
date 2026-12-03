@@ -50,6 +50,11 @@
   const tabButtons = document.querySelectorAll(".tab-btn");
   const panels = document.querySelectorAll(".panel");
 
+  tabButtons.forEach((btn) => {
+    const iconEl = btn.querySelector(".tab-btn__icon");
+    if (iconEl) iconEl.innerHTML = NAV_ICONS[btn.dataset.icon] || "";
+  });
+
   function activateTab(tabName) {
     tabButtons.forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.tab === tabName);
@@ -80,7 +85,7 @@
       header.className = "accordion-item__header";
       header.setAttribute("aria-expanded", "false");
       header.innerHTML =
-        '<span class="accordion-item__icon">' + cat.icon + "</span>" +
+        '<span class="accordion-item__icon">' + (CATEGORY_ICONS[cat.id] || "") + "</span>" +
         "<span>" + note.title + "</span>" +
         '<span class="accordion-item__chevron">▼</span>';
 
@@ -110,7 +115,7 @@
   CATEGORIES.forEach((cat) => {
     const opt = document.createElement("option");
     opt.value = cat.id;
-    opt.textContent = cat.icon + " " + cat.name;
+    opt.textContent = cat.name;
     categorySelect.appendChild(opt);
   });
 
@@ -158,9 +163,10 @@
 
     document.getElementById("quiz-progress-label").textContent =
       (quizIndex + 1) + " / " + quizQueue.length;
+    document.getElementById("quiz-cat-icon").innerHTML = CATEGORY_ICONS[q.cat] || "";
     document.getElementById("quiz-progress-fill").style.width =
       Math.round(((quizIndex) / quizQueue.length) * 100) + "%";
-    document.getElementById("quiz-cat-label").textContent = categoryName(q.cat);
+    document.getElementById("quiz-cat-text").textContent = categoryName(q.cat);
     document.getElementById("quiz-question").textContent = q.q;
 
     const choicesEl = document.getElementById("quiz-choices");
@@ -202,9 +208,12 @@
 
     const feedbackEl = document.getElementById("quiz-feedback");
     feedbackEl.classList.remove("is-hidden");
-    document.getElementById("quiz-feedback-text").textContent = isCorrect
-      ? "✅ 正解です！"
-      : "❌ 不正解です。正解は「" + q.choices[q.a] + "」です。";
+    const feedbackTextEl = document.getElementById("quiz-feedback-text");
+    feedbackTextEl.textContent = isCorrect
+      ? "正解です"
+      : "不正解です。正解は「" + q.choices[q.a] + "」です。";
+    feedbackTextEl.classList.toggle("is-correct", isCorrect);
+    feedbackTextEl.classList.toggle("is-wrong", !isCorrect);
     document.getElementById("quiz-exp-text").textContent = q.exp;
 
     const nextBtn = document.getElementById("quiz-next-btn");
@@ -225,9 +234,10 @@
     quizRunnerEl.classList.add("is-hidden");
     quizResultEl.classList.remove("is-hidden");
 
-    document.getElementById("quiz-result-score").textContent =
-      "正答数: " + quizScore.correct + " / " + quizScore.total +
-      "（" + Math.round((quizScore.correct / quizScore.total) * 100) + "%）";
+    const pct = Math.round((quizScore.correct / quizScore.total) * 100);
+    document.getElementById("quiz-result-score").innerHTML =
+      "正答数 <span class=\"num\">" + quizScore.correct + " / " + quizScore.total +
+      "</span>（<span class=\"num\">" + pct + "%</span>）";
 
     const breakdownEl = document.getElementById("quiz-result-breakdown");
     breakdownEl.innerHTML = "";
@@ -236,8 +246,9 @@
       const row = document.createElement("div");
       row.className = "breakdown-row";
       row.innerHTML =
-        "<span>" + categoryName(catId) + "</span>" +
-        "<span>" + b.correct + " / " + b.total + "</span>";
+        '<span class="breakdown-row__icon">' + (CATEGORY_ICONS[catId] || "") + "</span>" +
+        "<span class=\"breakdown-row__name\">" + categoryName(catId) + "</span>" +
+        "<span class=\"num\">" + b.correct + " / " + b.total + "</span>";
       breakdownEl.appendChild(row);
     });
 
@@ -334,10 +345,13 @@
     catStats.forEach((s) => {
       const row = document.createElement("div");
       row.className = "chart-row";
-      const rateLabel = s.rate === null ? "未挑戦" : s.rate + "%";
-      const barClass = s.rate === null ? "" : s.rate < 60 ? "is-low" : s.rate < 80 ? "is-mid" : "";
+      const rateLabel = s.rate === null ? "未挑戦" : '<span class="num">' + s.rate + "%</span>";
+      const barClass = s.rate === null ? "" : s.rate < 60 ? "is-low" : s.rate < 80 ? "is-mid" : "is-high";
       row.innerHTML =
-        '<div class="chart-row__label"><span>' + s.cat.icon + " " + s.cat.name + "</span><span>" + rateLabel + "</span></div>" +
+        '<div class="chart-row__label">' +
+        '<span class="chart-row__icon">' + (CATEGORY_ICONS[s.cat.id] || "") + "</span>" +
+        "<span class=\"chart-row__name\">" + s.cat.name + "</span>" +
+        '<span class="chart-row__rate">' + rateLabel + "</span></div>" +
         '<div class="chart-row__bar-bg"><div class="chart-row__bar-fill ' + barClass + '" style="width:' + (s.rate || 0) + '%"></div></div>';
       chartEl.appendChild(row);
     });
@@ -346,7 +360,7 @@
   }
 
   function statBox(value, label) {
-    return '<div class="stat-box"><div class="stat-box__value">' + value + '</div><div class="stat-box__label">' + label + "</div></div>";
+    return '<div class="stat-box"><div class="stat-box__value num">' + value + '</div><div class="stat-box__label">' + label + "</div></div>";
   }
 
   function renderAdvice(adviceEl, catStats) {
@@ -364,7 +378,7 @@
     if (weak.length > 0) {
       html += "<p>正答率が低い分野を優先的に復習しましょう。</p><ul>";
       weak.forEach((s) => {
-        html += "<li>" + s.cat.icon + " " + s.cat.name + "（正答率" + s.rate + "%） — 学習ノートで要点を再確認し、分野別演習で重点的に解き直すのがおすすめです。</li>";
+        html += "<li>" + s.cat.name + "（正答率<span class=\"num\">" + s.rate + "%</span>） — 学習ノートで要点を再確認し、分野別演習で重点的に解き直すのがおすすめです。</li>";
       });
       html += "</ul>";
     } else {

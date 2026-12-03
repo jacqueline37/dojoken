@@ -4,14 +4,14 @@
  */
 
 const CATEGORIES = [
-  { id: "keisei",   name: "土壌の成り立ちと種類", icon: "🪨" },
-  { id: "butsuri",  name: "土壌の物理性",         icon: "🧱" },
-  { id: "kagaku",   name: "土壌の化学性",         icon: "🧪" },
-  { id: "seibutsu", name: "土壌の生物性",         icon: "🦠" },
-  { id: "hiryo",    name: "肥料と施肥",           icon: "🌱" },
-  { id: "shindan",  name: "土壌診断と改良",       icon: "🔍" },
-  { id: "seiiku",   name: "作物生育と障害",       icon: "🌾" },
-  { id: "hozen",    name: "環境保全型農業",       icon: "♻️" },
+  { id: "keisei",   name: "土壌の成り立ちと種類" },
+  { id: "butsuri",  name: "土壌の物理性" },
+  { id: "kagaku",   name: "土壌の化学性" },
+  { id: "seibutsu", name: "土壌の生物性" },
+  { id: "hiryo",    name: "肥料と施肥" },
+  { id: "shindan",  name: "土壌診断と改良" },
+  { id: "seiiku",   name: "作物生育と障害" },
+  { id: "hozen",    name: "環境保全型農業" },
 ];
 
 const STUDY_NOTES = {
