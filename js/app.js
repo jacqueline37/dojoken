@@ -38,6 +38,11 @@
     return QUESTIONS.filter((q) => q.cat === catId);
   }
 
+  const questionIdsByCategory = {};
+  CATEGORIES.forEach((cat) => {
+    questionIdsByCategory[cat.id] = QUESTIONS.filter((q) => q.cat === cat.id).map((q) => q.id);
+  });
+
   function shuffle(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -372,7 +377,7 @@
       statBox(overallRate + "%", "全体の正答率");
 
     const catStats = CATEGORIES.map((cat) => {
-      const catQuestionIds = QUESTIONS.filter((q) => q.cat === cat.id).map((q) => q.id);
+      const catQuestionIds = questionIdsByCategory[cat.id];
       let attempts = 0;
       let correct = 0;
       catQuestionIds.forEach((id) => {
