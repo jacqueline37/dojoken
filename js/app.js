@@ -6,7 +6,8 @@
   function loadProgress() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : {};
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
     } catch (e) {
       return {};
     }
@@ -79,11 +80,23 @@
     return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
 
+  const keywordPatternCache = new WeakMap();
+
+  function getKeywordPattern(terms) {
+    if (keywordPatternCache.has(terms)) return keywordPatternCache.get(terms);
+    const sorted = terms.filter((t) => t && t.length > 0).sort((a, b) => b.length - a.length);
+    const pattern = sorted.length
+      ? new RegExp("(" + sorted.map((t) => escapeRegExp(escapeHtml(t))).join("|") + ")", "g")
+      : null;
+    keywordPatternCache.set(terms, pattern);
+    return pattern;
+  }
+
   function highlightKeywords(text, terms) {
     const escaped = escapeHtml(text);
     if (!terms || terms.length === 0) return escaped;
-    const sorted = terms.slice().sort((a, b) => b.length - a.length);
-    const pattern = new RegExp("(" + sorted.map((t) => escapeRegExp(escapeHtml(t))).join("|") + ")", "g");
+    const pattern = getKeywordPattern(terms);
+    if (!pattern) return escaped;
     return escaped.replace(pattern, '<strong class="key-term">$1</strong>');
   }
 
