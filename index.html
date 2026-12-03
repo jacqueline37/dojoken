@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>土壌医検定3級 対策アプリ</title>
+<meta name="description" content="土壌医検定3級の学習ノートと演習問題で、分野別の弱点を見つけながら対策できる学習アプリです。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header__inner">
+    <h1>🌱 土壌医検定3級 対策</h1>
+    <p class="site-header__sub">学習ノート × 演習 × 弱点分析</p>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="メインナビゲーション">
+  <button class="tab-btn is-active" data-tab="notes" aria-label="学習ノートを表示">📖 学習ノート</button>
+  <button class="tab-btn" data-tab="quiz" aria-label="演習問題を表示">✏️ 演習</button>
+  <button class="tab-btn" data-tab="review" aria-label="間違えた問題の復習を表示">🔁 復習</button>
+  <button class="tab-btn" data-tab="dashboard" aria-label="成績ダッシュボードを表示">📊 成績</button>
+</nav>
+
+<main>
+  <!-- 学習ノート -->
+  <section id="panel-notes" class="panel is-active">
+    <p class="panel-intro">分野ごとの要点をまとめています。タップして開閉できます。</p>
+    <div id="study-notes" class="accordion"></div>
+  </section>
+
+  <!-- 演習 -->
+  <section id="panel-quiz" class="panel">
+    <div id="quiz-setup" class="card">
+      <h2>演習を始める</h2>
+      <div class="field">
+        <label for="quiz-category">出題分野</label>
+        <select id="quiz-category">
+          <option value="all">すべての分野</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="quiz-count">出題数</label>
+        <select id="quiz-count">
+          <option value="10">10問</option>
+          <option value="20">20問</option>
+          <option value="all">分野内すべて</option>
+        </select>
+      </div>
+      <button id="quiz-start-btn" class="btn btn--primary">演習を開始する</button>
+    </div>
+
+    <div id="quiz-runner" class="card is-hidden">
+      <div class="quiz-progress">
+        <span id="quiz-progress-label">1 / 10</span>
+        <div class="progress-bar"><div id="quiz-progress-fill" class="progress-bar__fill"></div></div>
+      </div>
+      <p id="quiz-cat-label" class="quiz-cat-label"></p>
+      <h3 id="quiz-question"></h3>
+      <div id="quiz-choices" class="choices"></div>
+      <div id="quiz-feedback" class="feedback is-hidden">
+        <p id="quiz-feedback-text"></p>
+        <p id="quiz-exp-text" class="exp-text"></p>
+        <button id="quiz-next-btn" class="btn btn--primary">次の問題へ</button>
+      </div>
+    </div>
+
+    <div id="quiz-result" class="card is-hidden">
+      <h2>演習結果</h2>
+      <p id="quiz-result-score" class="result-score"></p>
+      <div id="quiz-result-breakdown" class="breakdown"></div>
+      <div class="result-actions">
+        <button id="quiz-retry-wrong-btn" class="btn btn--secondary is-hidden">間違えた問題だけ復習する</button>
+        <button id="quiz-back-btn" class="btn btn--primary">演習メニューへ戻る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 復習 -->
+  <section id="panel-review" class="panel">
+    <div class="card">
+      <h2>間違えた問題の復習</h2>
+      <p id="review-empty" class="panel-intro is-hidden">これまでに間違えた問題はありません。演習を進めると、間違えた問題がここに表示されます。</p>
+      <p id="review-count" class="panel-intro"></p>
+      <button id="review-start-btn" class="btn btn--primary is-hidden">復習を開始する</button>
+    </div>
+  </section>
+
+  <!-- 成績 -->
+  <section id="panel-dashboard" class="panel">
+    <div class="card">
+      <h2>全体の成績</h2>
+      <div id="dashboard-summary" class="dashboard-summary"></div>
+    </div>
+    <div class="card">
+      <h2>分野別の正答率</h2>
+      <div id="dashboard-chart" class="chart"></div>
+    </div>
+    <div class="card">
+      <h2>学習アドバイス</h2>
+      <div id="dashboard-advice" class="advice"></div>
+    </div>
+    <div class="card">
+      <button id="reset-progress-btn" class="btn btn--danger">学習記録をリセットする</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>※ 本アプリの問題は一般的な土壌学・肥料学の知識に基づき作成した自作の学習コンテンツです。公式の過去問を転載したものではありません。</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
